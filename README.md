@@ -27,5 +27,8 @@ Then open http://localhost:8768.
     Without one, add `class="on-light"` to the `<img>` so it sits on a light chip in dark mode.
   - The strip stays hidden until at least one logo loads, and a logo whose file is missing is
     dropped, so the page never shows a broken image.
-- **Case studies:** the `#case-studies` section and its nav link are `hidden`. Unhide both
-  once there's a real one, using the commented-out card as the template.
+- **Case studies:** `case-studies/index.html` lists them, newest first; copy the
+  commented-out card for a new one. The homepage's Case studies section shows the latest one,
+  so update it there too.
+- **Shared header and footer:** with no build step, `index.html` and `case-studies/index.html`
+  each carry their own nav and footer. Change both.

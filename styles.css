@@ -299,7 +299,7 @@ table.mini { width: 100%; border-collapse: collapse; background: var(--surface);
 /* Footer */
 .footer { padding: 40px 0 48px; border-top: 1px solid var(--line); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-.footer-logo img { width: 260px; }
+.footer-logo img { width: 190px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0; padding: 0; }
 .footer-links a { color: var(--muted); text-decoration: none; font-size: .93rem; }
 .footer-links a:hover { color: var(--text); }
@@ -326,11 +326,24 @@ table.mini { width: 100%; border-collapse: collapse; background: var(--surface);
   .works-list { gap: 8px 22px; }
   .works-list li { font-size: 1.02rem; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
-  .footer-logo img { width: 220px; }
+  .footer-logo img { width: 170px; }
   pre { font-size: .8rem; padding: 16px; }
 }
 @media (max-width: 380px) {
   .install { padding-left: 14px; }
   .copy-label { display: none; }
   .copy { margin-left: 4px; }
+}
+
+/* Case studies page and teaser */
+.section-head-row { max-width: none; display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
+.page-head { padding-top: 72px; }
+.page-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.03em; margin-top: 12px; }
+.page-head .eyebrow { margin: 0; }
+.nav-links a[aria-current="page"] { color: var(--text); background: var(--bg-alt); }
+.nav-links a { white-space: nowrap; }
+@media (max-width: 400px) {
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 8px 7px; font-size: .9rem; }
+  .brand { gap: 8px; }
 }
