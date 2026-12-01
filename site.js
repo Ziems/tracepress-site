@@ -6,6 +6,23 @@ document.querySelectorAll("[data-docs]").forEach((a) => {
   a.href = DOCS_BASE.replace(/\/$/, "") + (path === "/" ? "" : path);
 });
 
+// Logo strip: drop logos whose file is missing, show the strip once one loads.
+document.querySelectorAll("[data-logos]").forEach((strip) => {
+  strip.querySelectorAll("img").forEach((img) => {
+    const item = img.closest("li");
+    const shown = () => { strip.hidden = false; };
+    const missing = () => {
+      item.remove();
+      if (!strip.querySelector("img")) strip.remove();
+    };
+    if (img.complete) (img.naturalWidth ? shown : missing)();
+    else {
+      img.addEventListener("load", shown, { once: true });
+      img.addEventListener("error", missing, { once: true });
+    }
+  });
+});
+
 // Copy buttons
 document.querySelectorAll("[data-copy]").forEach((btn) => {
   const label = btn.querySelector(".copy-label");

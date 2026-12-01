@@ -150,6 +150,18 @@ h3 { font-size: 1.2rem; }
 .copy.copied .i-copy { display: none; }
 .copy.copied .i-check { display: block; }
 
+/* Logo strip */
+.logos { padding: 8px 0 56px; }
+.logo-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 56px;
+}
+.logo-list img { height: 30px; width: auto; max-width: 180px; object-fit: contain; }
+/* For a logo with no dark version: class="on-light" on its <img> sits it on a light chip in dark mode. */
+@media (prefers-color-scheme: dark) {
+  .logo-list img.on-light { background: var(--cream); padding: 6px 10px; border-radius: 8px; height: 42px; }
+}
+
 /* Sections */
 .section { padding: 88px 0; }
 .alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
