@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TracePress: squeeze all the juice from your traces</title>
+  <meta name="description" content="TracePress runs LLM-powered map/reduce over your agent traces, so you can ask questions of hundreds of runs in a few lines of Python.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBF7EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1A17" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Docs base URL lives in site.js (DOCS_BASE). Links to the docs use data-docs="/path". -->
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="TracePress home">
+        <img src="assets/mark.svg" alt="" width="30" height="30">
+        <span>TracePress</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a data-docs="/">Docs</a></li>
+          <!-- Unhide together with #case-studies below. -->
+          <li hidden><a href="#case-studies">Case studies</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a class="nav-gh" href="https://github.com/Ziems/tracepress">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">LLM-powered map/reduce for agent traces</p>
+        <h1>Squeeze all the juice from your&nbsp;traces</h1>
+        <p class="lede">Ask questions of hundreds of agent runs in a few lines of Python, on a finished batch or a live stream.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-docs="/quickstart">Get started</a>
+          <a class="btn btn-ghost" href="https://github.com/Ziems/tracepress">GitHub</a>
+        </div>
+        <div class="install">
+          <code><span class="prompt" aria-hidden="true">$</span> <span class="install-cmd">uv add tracepress</span></code>
+          <button class="copy" type="button" data-copy="uv add tracepress" aria-label="Copy install command">
+            <svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7A1.5 1.5 0 0 1 13.5 10h-7A1.5 1.5 0 0 1 5 8.5zm1.5 0v7h7v-7zM1 6.5A1.5 1.5 0 0 1 2.5 5H4v1.5H2.5v7h7V12H11v1.5A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5z"/></svg>
+            <svg class="i-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 1 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+          <span class="visually-hidden" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code next to output -->
+    <section class="section" id="example">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Why did these runs fail?</h2>
+          <p>Summarize every step, roll the summaries up per trial, then compare the runs that passed with the ones that didn't. Every row keeps its key, so you can drill from any summary back to the steps behind it.</p>
+        </div>
+        <div class="split">
+          <figure class="panel code-panel">
+            <figcaption class="panel-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>failure_modes.py</figcaption>
+<pre><code class="py">src = tp.read.harbor("jobs/my-job")
+
+notes = src.steps.lm_map(
+    "step -> what_happened, is_mistake: bool",
+    instructions="Summarize this step ...",
+)
+
+per_trial = (
+    notes.join(src.trials, on="trial")
+    .join(failed_tests, on="trial")
+    .group_by("trial")
+    .lm_reduce(
+        "instruction, reward, failed_tests, what_happened, is_mistake -> summary, failure_mode",
+        instructions="Explain the failure using the failed tests ...",
+    )
+)
+
+per_task = (
+    per_trial.join(failed_runs, on="task")
+    .group_by("task")
+    .lm_reduce(
+        "task, failed_runs, summary, failure_mode, reward -> common_failures: list[str], what_passing_runs_did_differently",
+        instructions="Say what the agent was supposed to do and what it did ...",
+        module=dspy.ChainOfThought,
+    )
+)</code></pre>
+          </figure>
+          <figure class="panel out-panel">
+            <figcaption class="panel-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>output</figcaption>
+            <div class="out">
+              <p class="out-task"><strong>embedding-drift-monitor</strong> <span class="pill">4 of 5 runs passed</span></p>
+              <ul class="findings">
+                <li class="bad"><span class="mark" aria-label="Failure">✗</span><span>The agent was supposed to make pairwise cosine calculations match the reference values, but the implementation returned mismatched values and failed the corresponding test. <em>(1 of 1 failed runs)</em></span></li>
+                <li class="good"><span class="mark" aria-label="What passing runs did">✓</span><span>Passing runs tested behavior across stable, drifting, and zero-containing data … and verified that stable data avoided false alerts while clear drift was detected.</span></li>
+              </ul>
+              <p class="out-foot">Excerpt from <a href="https://github.com/Ziems/tracepress/blob/main/examples/failure_modes.py">examples/failure_modes.py</a> on two tasks from the sample job: 10 trials, 173 LM calls, $0.03.</p>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use cases -->
+    <section class="section alt" id="use-cases">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>One pipeline, many questions</h2>
+          <p>The same operators work on finished batches and live streams, from benchmark harnesses, coding agents or anything that speaks OpenTelemetry.</p>
+        </div>
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="Use cases">
+            <button role="tab" id="tab-fail" aria-controls="panel-fail" aria-selected="true">Why did runs fail?</button>
+            <button role="tab" id="tab-live" aria-controls="panel-live" aria-selected="false" tabindex="-1">What is it doing right now?</button>
+            <button role="tab" id="tab-cc" aria-controls="panel-cc" aria-selected="false" tabindex="-1">Your own coding sessions</button>
+            <button role="tab" id="tab-otel" aria-controls="panel-otel" aria-selected="false" tabindex="-1">OpenTelemetry</button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-fail" aria-labelledby="tab-fail" tabindex="0">
+            <div class="tab-copy">
+              <h3>Built-in failure taxonomies</h3>
+              <p>For Harbor jobs, the failure taxonomies from the Terminal-Bench 2.0 paper are built in. One labels each failed run against 9 failure modes; the other classifies every failed command. Each label comes with the judge's rationale, citing step numbers.</p>
+              <a class="more" data-docs="/pipelines">Built-in pipelines →</a>
+            </div>
+            <div class="tab-code">
+<pre class="panel"><code class="py">from tracepress.pipelines import harbor
+
+src = tp.read.harbor("jobs/my-job")
+modes, commands = tp.collect(
+    harbor.trajectory_taxonomy(src),
+    harbor.step_taxonomy(src, failed_only=True),
+)</code></pre>
+              <table class="mini">
+                <caption>On 9 failed trials from the sample job</caption>
+                <thead><tr><th scope="col">Failure class</th><th scope="col">Share of failed trials</th></tr></thead>
+                <tbody>
+                  <tr><td>Execution</td><td>44%</td></tr>
+                  <tr><td>Verification</td><td>44%</td></tr>
+                  <tr><td>Coherence</td><td>22%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-live" aria-labelledby="tab-live" tabindex="0" hidden>
+            <div class="tab-copy">
+              <h3>A running note per trial with <code>lm_fold</code></h3>
+              <p><code>lm_fold</code> keeps a note per trial and updates it as each step arrives. <code>tp.replay</code> plays stored runs back as a stream, so you can try it without a live system. <code>tracepress serve</code> keeps pipelines running on a server for any client to listen to.</p>
+              <a class="more" data-docs="/streaming">Streaming →</a>
+            </div>
+            <div class="tab-code">
+<pre class="panel"><code class="py">live = tp.replay(tp.read.harbor("jobs/my-job"))  # or a live source
+monitor = (
+    live.table("steps")
+    .group_by("trial")
+    .lm_fold(
+        "progress, source, message, reasoning, tool_calls: list[dict], observation -> progress, stuck: bool, concern",
+        emit="update",
+    )
+)
+
+async for event in monitor.events():
+    print(event)</code></pre>
+<pre class="panel out-text"><code>[v1]  Task is to repair `/app/` WAL storage and recovery while preserving
+      required APIs and engine internals. …
+[v4]  The agent began rewriting the broken pieces and updated
+      `/app/_stage_a.py`. …
+[v18] The agent ran an end-to-end check with 10 updates across 4 segments.
+      Runtime state and recovered state matched, …</code></pre>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-cc" aria-labelledby="tab-cc" tabindex="0" hidden>
+            <div class="tab-copy">
+              <h3>Ask questions of your own work</h3>
+              <p>Claude Code and Codex keep every session on disk. Their steps use the same columns as Harbor's, so the same pipelines work on them.</p>
+              <a class="more" data-docs="/sources">Sources →</a>
+            </div>
+            <div class="tab-code">
+<pre class="panel"><code class="py">src = tp.read.claude_code(project="my-repo", limit=50)  # or tp.read.codex()
+steps = src.steps.filter(lambda r: r.source == "user")
+moments = steps.lm_map(
+    "message -> frustrated: bool, about",
+    instructions="Is the user frustrated with the agent?",
+)</code></pre>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-otel" aria-labelledby="tab-otel" tabindex="0" hidden>
+            <div class="tab-copy">
+              <h3>Any OTLP exporter, live</h3>
+              <p><code>tp.watch.otlp()</code> receives traces live and <code>tp.read.otel(path)</code> reads OTLP JSON files. Spans following the GenAI conventions, OpenInference or OpenLLMetry (OpenAI Agents SDK, LangChain, LlamaIndex, Pydantic AI, Vercel AI SDK, …) become agent steps. The raw span tree is there too.</p>
+              <a class="more" data-docs="/sources">Sources →</a>
+            </div>
+            <div class="tab-code">
+<pre class="panel"><code class="py">live = tp.watch.otlp(port=4318)  # then set OTEL_EXPORTER_OTLP_ENDPOINT
+monitor = (
+    live.table("steps")
+    .group_by("trace")
+    .lm_fold(
+        "progress, source, message, reasoning, tool_calls: list[dict], observation -> progress, stuck: bool",
+        emit="update",
+    )
+)
+async for event in monitor.events():
+    print(event)</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="section" id="numbers">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Measured, not promised</h2>
+          <p>Our own measurements, each with a link to how we got it.</p>
+        </div>
+        <div class="stats">
+          <article class="stat">
+            <p class="stat-label">Jev on Who&amp;When Pro · our measurement</p>
+            <p class="stat-num">⅓ <span>the cost</span></p>
+            <p>One Jev call per trace matched a GPT-6-luna judge's failure-attribution accuracy for $0.34 instead of $1.06 per 1,000 traces, in about 7 seconds instead of 3.5 minutes.</p>
+            <a class="more" data-docs="/models#jev">How we measured →</a>
+          </article>
+          <article class="stat">
+            <p class="stat-label">GEPA prompt tuning · our measurement</p>
+            <p class="stat-num">0.62 <span class="arrow">→</span> 0.69</p>
+            <p>Tuning a step classifier against labels raised held-out accuracy on the sample job's two tasks (160 steps) for about 2 cents. Only the tuned step reruns for each candidate prompt.</p>
+            <a class="more" href="https://github.com/Ziems/tracepress/blob/main/examples/optimize_step_kinds.py">How we measured →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works with -->
+    <section class="works" aria-labelledby="works-title">
+      <div class="wrap">
+        <h2 id="works-title" class="works-title">Works with</h2>
+        <ul class="works-list">
+          <li>Harbor</li><li>Claude Code</li><li>Codex</li><li>OpenTelemetry</li><li>DSPy</li><li>OpenRouter</li><li>Portkey</li><li>Jev</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Case studies: hidden until there are real ones. Remove `hidden` here and on the nav link. -->
+    <section class="section" id="case-studies" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Case studies</h2>
+          <p>How teams use TracePress on their own traces.</p>
+        </div>
+        <div class="cards">
+          <!-- Copy this card per case study.
+          <a class="card" href="">
+            <p class="card-kicker">Company</p>
+            <h3>Headline result</h3>
+            <p>One or two sentences on what they asked of their traces and what they found.</p>
+            <span class="more">Read the case study →</span>
+          </a>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="section alt" id="blog">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>From the blog</h2>
+        </div>
+        <a class="post" href="https://noahziems.com/trace-science">
+          <p class="card-kicker">Trace Science</p>
+          <h3>Hierarchical Map Reduce for Trace Science</h3>
+          <p>The write-up behind TracePress: hierarchical map/reduce over agent traces, from single steps up to conclusions about whole tasks.</p>
+          <span class="more">Read the post →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Which traces are supported?</summary>
+            <p><a href="https://github.com/harbor-framework/harbor">Harbor</a> jobs, ATIF trajectory files, Claude Code and Codex sessions, and OpenTelemetry, from files or live. OTel spans that follow the GenAI conventions, OpenInference or OpenLLMetry become agent steps. DSPy traces are planned, and the <code>tracepress-add-adapter</code> skill helps you add a new format.</p>
+          </details>
+          <details>
+            <summary>Which model should I use?</summary>
+            <p>GPT-6-luna through OpenRouter is a good balance between cost, performance and speed. For stages whose answer is a yes/no, a pick from fixed options or a score, use TypeSafe's Jev: it's far cheaper and faster. You can also use Portkey, any model DSPy supports, or a model you host locally (Ollama, vLLM or any OpenAI-compatible server). <a data-docs="/models">Models →</a></p>
+          </details>
+          <details>
+            <summary>What does a run cost?</summary>
+            <p>It depends on the model and how much trace you feed it. The failure-modes pipeline above made 173 LM calls over 10 trials for $0.03. <code>tp.last_run()</code> shows calls, tokens and estimated cost after every run, and every call goes through DSPy's disk cache, so reruns only pay for prompts that changed. Local models cost nothing per call.</p>
+          </details>
+          <details>
+            <summary>Does it collect telemetry? How do I turn it off?</summary>
+            <p>TracePress sends anonymous usage events (versions, run counts, LM call and cost totals, which operators ran) to PostHog, and prints a one-time notice the first time it does. It never sends your data, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Any one of <code>TRACEPRESS_TELEMETRY=0</code>, <code>DO_NOT_TRACK=1</code> or <code>tp.configure(telemetry=False)</code> turns it off, and it's off in CI and under pytest. Set <code>TRACEPRESS_TELEMETRY=debug</code> to see exactly what would be sent. <a data-docs="/telemetry">Telemetry →</a></p>
+          </details>
+          <details>
+            <summary>Does it work on live agents?</summary>
+            <p>Yes. The same pipeline runs on a finished batch or a live stream. <code>lm_fold</code> keeps a running note per trial as steps arrive, <code>tp.watch.otlp()</code> takes traces from any OTLP exporter, and <code>tracepress serve</code> keeps registered pipelines running on a server that any client can stream into or listen to. <a data-docs="/streaming">Streaming →</a></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing">
+      <div class="wrap closing-inner">
+        <h2>Start pressing your traces</h2>
+        <p>Install it, point it at a job, ask a question.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-docs="/quickstart">Get started</a>
+          <a class="btn btn-ghost" href="https://github.com/Ziems/tracepress">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <picture class="footer-logo">
+        <source srcset="assets/tracepress-logo-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/tracepress-logo.svg" alt="TracePress. Squeeze all the juice from your traces" width="834" height="196">
+      </picture>
+      <ul class="footer-links">
+        <li><a data-docs="/">Docs</a></li>
+        <li><a href="https://github.com/Ziems/tracepress">GitHub</a></li>
+        <li><a href="https://github.com/Ziems/tracepress#citation">Citation</a></li>
+        <li><a href="https://github.com/Ziems/tracepress/blob/main/LICENSE">License: Apache-2.0</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
