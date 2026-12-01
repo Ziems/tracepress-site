@@ -1,7 +1,8 @@
 # tracepress.ai
 
 The landing page for [TracePress](https://github.com/Ziems/tracepress). Plain HTML, CSS and a
-little vanilla JS: no framework, no build step. Host the folder as is.
+little vanilla JS: no framework, no build step. GitHub Pages serves `main` at
+https://tracepress.ai (set by `CNAME`), so a push to `main` is a deploy.
 
 ## Preview locally
 
@@ -30,5 +31,10 @@ Then open http://localhost:8768.
 - **Case studies:** `case-studies/index.html` lists them, newest first; copy the
   commented-out card for a new one. The homepage's Case studies section shows the latest one,
   so update it there too.
+- **Analytics:** PostHog, set up in `analytics.js` (key and host at the top). It keeps no
+  cookies or local storage, so no consent banner is needed, and it only runs on tracepress.ai.
+  Besides page views and PostHog's automatic click capture, it sends `outbound_link_clicked`
+  (with the link, its text and the page section), `install_command_copied` and
+  `use_case_tab_viewed`.
 - **Shared header and footer:** with no build step, `index.html` and `case-studies/index.html`
   each carry their own nav and footer. Change both.

@@ -46,6 +46,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
       ta.remove();
     }
     btn.classList.toggle("copied", ok);
+    window.tpTrack?.("install_command_copied", { command: text, ok });
     if (label) label.textContent = ok ? "Copied" : "Press ⌘C";
     if (status) status.textContent = ok ? "Copied to clipboard" : "";
     clearTimeout(timer);
@@ -68,6 +69,7 @@ document.querySelectorAll("[role=tablist]").forEach((list) => {
       document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
     });
     if (focus) tab.focus();
+    window.tpTrack?.("use_case_tab_viewed", { tab: tab.textContent.trim() });
   };
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => select(tab, false));
