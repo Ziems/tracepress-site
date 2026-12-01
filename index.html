@@ -165,7 +165,7 @@ modes, commands = tp.collect(
             <div class="tab-copy">
               <h3>A running note per trial with <code>lm_fold</code></h3>
               <p><code>lm_fold</code> keeps a note per trial and updates it as each step arrives. <code>tp.replay</code> plays stored runs back as a stream, so you can try it without a live system. <code>tracepress serve</code> keeps pipelines running on a server for any client to listen to.</p>
-              <a class="more" data-docs="/streaming">Streaming →</a>
+              <a class="more" data-docs="/cookbooks/live">Live pipelines →</a>
             </div>
             <div class="tab-code">
 <pre class="panel"><code class="py">live = tp.replay(tp.read.harbor("jobs/my-job"))  # or a live source
@@ -193,7 +193,7 @@ async for event in monitor.events():
             <div class="tab-copy">
               <h3>Ask questions of your own work</h3>
               <p>Claude Code and Codex keep every session on disk. Their steps use the same columns as Harbor's, so the same pipelines work on them.</p>
-              <a class="more" data-docs="/sources">Sources →</a>
+              <a class="more" data-docs="/cookbooks/sources">Load traces →</a>
             </div>
             <div class="tab-code">
 <pre class="panel"><code class="py">src = tp.read.claude_code(project="my-repo", limit=50)  # or tp.read.codex()
@@ -209,7 +209,7 @@ moments = steps.lm_map(
             <div class="tab-copy">
               <h3>Any OTLP exporter, live</h3>
               <p><code>tp.watch.otlp()</code> receives traces live and <code>tp.read.otel(path)</code> reads OTLP JSON files. Spans following the GenAI conventions, OpenInference or OpenLLMetry (OpenAI Agents SDK, LangChain, LlamaIndex, Pydantic AI, Vercel AI SDK, …) become agent steps. The raw span tree is there too.</p>
-              <a class="more" data-docs="/sources">Sources →</a>
+              <a class="more" data-docs="/cookbooks/sources">Load traces →</a>
             </div>
             <div class="tab-code">
 <pre class="panel"><code class="py">live = tp.watch.otlp(port=4318)  # then set OTEL_EXPORTER_OTLP_ENDPOINT
@@ -302,7 +302,7 @@ async for event in monitor.events():
           </details>
           <details>
             <summary>Does it work on live agents?</summary>
-            <p>Yes. The same pipeline runs on a finished batch or a live stream. <code>lm_fold</code> keeps a running note per trial as steps arrive, <code>tp.watch.otlp()</code> takes traces from any OTLP exporter, and <code>tracepress serve</code> keeps registered pipelines running on a server that any client can stream into or listen to. <a data-docs="/streaming">Streaming →</a></p>
+            <p>Yes. The same pipeline runs on a finished batch or a live stream. <code>lm_fold</code> keeps a running note per trial as steps arrive, <code>tp.watch.otlp()</code> takes traces from any OTLP exporter, and <code>tracepress serve</code> keeps registered pipelines running on a server that any client can stream into or listen to. <a data-docs="/cookbooks/live">Live pipelines →</a></p>
           </details>
         </div>
       </div>
