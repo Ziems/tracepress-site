@@ -186,6 +186,13 @@ h3 { font-size: 1.2rem; }
 .section-head { max-width: 680px; margin-bottom: 40px; }
 .section-head p { margin: 14px 0 0; color: var(--muted); font-size: 1.08rem; }
 
+/* Why */
+.why-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: start; }
+.why h2 { margin: 0; }
+.why p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.why p.why-lede { color: var(--text); font-size: 1.22rem; line-height: 1.5; }
+@media (max-width: 900px) { .why-inner { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
 /* Code panels */
 .panel {
   margin: 0; background: var(--code-bg); color: var(--code-text);
