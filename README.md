@@ -33,8 +33,10 @@ Then open http://localhost:8768.
 - **Case studies:** `case-studies/index.html` lists them, newest first; copy the
   commented-out card for a new one. The homepage's Case studies section shows the latest one,
   so update it there too.
-- **Analytics:** PostHog, set up in `analytics.js` (key and host at the top). It keeps no
-  cookies or local storage, so no consent banner is needed, and it only runs on tracepress.ai.
+- **Analytics:** PostHog, set up in `analytics.js` (key and host at the top). It stores the
+  visitor id in a cookie on `.tracepress.ai`, shared with the docs (Mintlify's PostHog
+  integration uses the same key), so a visitor who moves from the landing page to the docs stays
+  one person. It only runs on tracepress.ai.
   Besides page views and PostHog's automatic click capture, it sends `outbound_link_clicked`
   (with the link, its text and the page section), `install_command_copied` and
   `use_case_tab_viewed`.

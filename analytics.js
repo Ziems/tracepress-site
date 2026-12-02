@@ -1,5 +1,6 @@
-// PostHog, without cookies or local storage (persistence: "memory"), so no consent banner is
-// needed. The cost: a returning visitor counts as new on each page load.
+// PostHog. The visitor id lives in a cookie on .tracepress.ai, shared with the docs
+// (docs.tracepress.ai, set up in Mintlify with the same key), so one visitor is one person
+// across the landing page and the docs.
 // Only runs on tracepress.ai, so local previews don't send anything.
 const POSTHOG_KEY = "phc_BUjKjPdSTDzmDqtvi3Ztk2uTDGJSoWgXPVF2dXpXH4in"; // public project key
 const POSTHOG_HOST = "https://us.i.posthog.com";
@@ -16,7 +17,8 @@ if (LIVE) {
 
   window.posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
-    persistence: "memory",
+    persistence: "localStorage+cookie",
+    cross_subdomain_cookie: true, // cookie on .tracepress.ai, so the docs see the same visitor
     person_profiles: "identified_only",
   });
 
