@@ -318,7 +318,7 @@ classify = steps.lm_map(
     instructions="What kind of step is this?",
 )
 
-# labels: each step's key plus the right answer
+# your custom labels: each step's key plus the right answer
 tuned = classify.optimize(labels, metric="kind", budget=400)
 
 print(tuned.optimize_report)  # held-out accuracy, before and after
