@@ -298,7 +298,7 @@ async for event in monitor.events():
           </details>
           <details>
             <summary>Does it collect telemetry? How do I turn it off?</summary>
-            <p>TracePress sends anonymous usage events (versions, run counts, LM call and cost totals, which operators ran) to PostHog, and prints a one-time notice the first time it does. It never sends your data, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Any one of <code>TRACEPRESS_TELEMETRY=0</code>, <code>DO_NOT_TRACK=1</code> or <code>tp.configure(telemetry=False)</code> turns it off, and it's off in CI and under pytest. Set <code>TRACEPRESS_TELEMETRY=debug</code> to see exactly what would be sent. <a data-docs="/telemetry">Telemetry →</a></p>
+            <p>TracePress sends anonymous usage events (versions, run counts, LM call and cost totals, which operators ran) to PostHog, and prints a one-time notice the first time it does. It never sends your data, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Any one of <code>TRACEPRESS_TELEMETRY=0</code>, <code>DO_NOT_TRACK=1</code> or <code>tp.configure(telemetry=False)</code> turns it off, and it's off in CI and under pytest. Set <code>TRACEPRESS_TELEMETRY=debug</code> to see exactly what would be sent. <a href="https://github.com/Ziems/tracepress/blob/main/docs/telemetry.md">Telemetry →</a></p>
           </details>
           <details>
             <summary>Does it work on live agents?</summary>
