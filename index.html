@@ -61,15 +61,29 @@
         <div class="cta-row">
           <a class="btn btn-primary" data-docs="/quickstart">Get started</a>
           <a class="btn btn-ghost" href="https://github.com/Ziems/tracepress">GitHub</a>
+          <a class="btn btn-ghost" href="https://noahziems.com/trace-science">Why TracePress?</a>
         </div>
-        <div class="install">
-          <code><span class="prompt" aria-hidden="true">$</span> <span class="install-cmd">uv add tracepress</span></code>
-          <button class="copy" type="button" data-copy="uv add tracepress" aria-label="Copy install command">
-            <svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7A1.5 1.5 0 0 1 13.5 10h-7A1.5 1.5 0 0 1 5 8.5zm1.5 0v7h7v-7zM1 6.5A1.5 1.5 0 0 1 2.5 5H4v1.5H2.5v7h7V12H11v1.5A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5z"/></svg>
-            <svg class="i-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 1 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
-            <span class="copy-label">Copy</span>
-          </button>
-          <span class="visually-hidden" role="status" aria-live="polite"></span>
+        <div class="installs">
+          <div class="install">
+            <span class="install-tag">Python</span>
+            <code><span class="prompt" aria-hidden="true">$</span> <span class="install-cmd">uv add tracepress</span></code>
+            <button class="copy" type="button" data-copy="uv add tracepress" aria-label="Copy install command">
+              <svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7A1.5 1.5 0 0 1 13.5 10h-7A1.5 1.5 0 0 1 5 8.5zm1.5 0v7h7v-7zM1 6.5A1.5 1.5 0 0 1 2.5 5H4v1.5H2.5v7h7V12H11v1.5A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5z"/></svg>
+              <svg class="i-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 1 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+            <span class="visually-hidden" role="status" aria-live="polite"></span>
+          </div>
+          <div class="install">
+            <span class="install-tag">Agent skill</span>
+            <code><span class="prompt" aria-hidden="true">$</span> <span class="install-cmd">npx skills add Ziems/tracepress</span></code>
+            <button class="copy" type="button" data-copy="npx skills add Ziems/tracepress" aria-label="Copy agent skill install command">
+              <svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7A1.5 1.5 0 0 1 13.5 10h-7A1.5 1.5 0 0 1 5 8.5zm1.5 0v7h7v-7zM1 6.5A1.5 1.5 0 0 1 2.5 5H4v1.5H2.5v7h7V12H11v1.5A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5z"/></svg>
+              <svg class="i-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 1 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+            <span class="visually-hidden" role="status" aria-live="polite"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -82,18 +96,6 @@
         <ul class="logo-list">
           <li><img class="on-light" src="logos/snorkel-logo.svg" alt="Snorkel AI" width="105" height="30"></li>
         </ul>
-      </div>
-    </section>
-
-    <!-- Why: the motivation, from the Trace Science post -->
-    <section class="section alt why" id="why">
-      <div class="wrap why-inner">
-        <h2>Traces are too long to read</h2>
-        <div>
-          <p class="why-lede">Agent traces hold what your metrics miss: reward hacking, doom loops, harness bugs, frustrated users. But one long-horizon trace is already too long to read, and you have thousands.</p>
-          <p>TracePress layers language-model map and reduce steps into a hierarchy, so you can measure those fuzzy properties across every trace and then do data science on the results. We call it trace science.</p>
-          <a class="more" href="https://noahziems.com/trace-science">Read why we built it: Hierarchical Map Reduce for Trace Science →</a>
-        </div>
       </div>
     </section>
 

@@ -148,6 +148,17 @@ h3 { font-size: 1.2rem; }
   box-shadow: var(--shadow); max-width: 100%;
 }
 .install code { font-size: .98rem; white-space: nowrap; }
+.installs { display: grid; gap: 10px; }
+.installs .install { justify-content: space-between; }
+.install-tag { flex: none; min-width: 7.8em; text-align: left; color: #A39A8A; font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.installs { max-width: 100%; }
+.installs .install code { flex: 1; min-width: 0; overflow-x: auto; text-align: left; scrollbar-width: none; }
+@media (max-width: 560px) {
+  .installs { width: 100%; }
+  .installs .install { flex-wrap: wrap; row-gap: 2px; padding: 8px 6px 6px 14px; }
+  .install-tag { flex-basis: 100%; min-width: 0; font-size: .68rem; }
+  .installs .install code { font-size: .84rem; }
+}
 .install .prompt { color: var(--amber); user-select: none; }
 .copy {
   display: inline-flex; align-items: center; gap: 6px;
@@ -185,13 +196,6 @@ h3 { font-size: 1.2rem; }
 .alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
 .section-head { max-width: 680px; margin-bottom: 40px; }
 .section-head p { margin: 14px 0 0; color: var(--muted); font-size: 1.08rem; }
-
-/* Why */
-.why-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: start; }
-.why h2 { margin: 0; }
-.why p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
-.why p.why-lede { color: var(--text); font-size: 1.22rem; line-height: 1.5; }
-@media (max-width: 900px) { .why-inner { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 
 /* Code panels */
 .panel {
