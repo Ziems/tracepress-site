@@ -421,7 +421,7 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
         <div class="faq">
           <details>
             <summary>Do you store my traces or data?</summary>
-            <p>No. TracePress is a Python library that runs on your machine, and there is no hosted TracePress service holding your traces. They go only to the model you configure (OpenRouter, Portkey, any DSPy model, or a local model, in which case nothing leaves your machine), and LM responses are cached on your own disk. The library does send anonymous usage events (versions, run counts, LM call and cost totals, which operators ran), never your traces, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Set <code>TRACEPRESS_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to turn that off. <a href="https://github.com/Ziems/tracepress/blob/main/docs/telemetry.md">Telemetry →</a></p>
+            <p>No. TracePress is an open source Python library that runs on your machine, and there is no hosted TracePress service holding your traces. They go only to the model you configure (OpenRouter, Portkey, any DSPy model, or a local model, in which case nothing leaves your machine), and LM responses are cached on your own disk. The library does send anonymous usage events (versions, run counts, LM call and cost totals, which operators ran), never your traces, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Set <code>TRACEPRESS_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to turn that off. <a href="https://github.com/Ziems/tracepress/blob/main/docs/telemetry.md">Telemetry →</a></p>
           </details>
           <details>
             <summary>What kinds of traces are supported?</summary>
