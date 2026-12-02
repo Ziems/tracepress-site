@@ -43,8 +43,8 @@ Then open http://localhost:8768.
   the nav hides it below 600px wide, where the footer still shows it.
 - **Trace formats:** the `#formats` section lists each source as a tile. Add a `<li class="format">`
   for a new adapter; a planned one gets `class="format planned"` and a "Planned" badge.
-- **Illustrative content:** the coding-agents chart and the report excerpt in the use-case tabs
-  use made-up data and say so. Swap in real numbers when you have them.
+- **Made-up data:** the coding-agents chart and the report excerpt in the use-case tabs use
+  invented numbers and text, with no label on the page. Swap in real results when you have them.
 - **FAQ:** each answer is an "Answer coming soon." placeholder, with the previous answer kept in
   an HTML comment beside it. Replace the placeholder `<p>` with your answer.
 - **Shared header and footer:** with no build step, `index.html` and `case-studies/index.html`

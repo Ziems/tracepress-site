@@ -224,15 +224,15 @@ async for event in monitor.events():
           <div class="tabpanel" role="tabpanel" id="panel-cc" aria-labelledby="tab-cc" tabindex="0" hidden>
             <div class="tab-copy">
               <h3>Run analysis pipelines on your own coding agent traces</h3>
-              <p>Claude Code and Codex keep every session on disk, with its prompt, model and token counts. Label each session with an LM, then hand the table to pandas: where do your tokens go, and which agent do you reach for on which kind of task?</p>
+              <p>Claude Code and Codex keep every session on disk, with its prompt, model and token counts. Have TracePress label each session by the kind of work it was, then hand the table to pandas: where do your tokens go, and which agent do you reach for on which kind of task?</p>
               <a class="more" data-docs="/cookbooks/sources">Load traces →</a>
             </div>
             <div class="tab-code">
 <pre class="panel"><code class="py">import pandas as pd
 
 TASK = (
-    "prompt -> task: Literal['new feature', 'bug fix', "
-    "'refactor', 'tests', 'question', 'docs']"
+    "prompt -> task: Literal['UI &amp; animations', 'deep research', "
+    "'debugging', 'data analysis', 'infra &amp; deploys', 'writing']"
 )
 
 def tasks(src, agent):
@@ -250,15 +250,14 @@ by_task.plot.barh()</code></pre>
                   <span>Tokens by task, in millions</span>
                   <span class="legend"><span class="key cc">Claude Code</span><span class="key cx">Codex</span></span>
                 </figcaption>
-                <div class="chart" role="img" aria-label="Bar chart of tokens by task, in millions. New feature: Claude Code 26.7M, Codex 21.3M; Bug fix: Claude Code 18.4M, Codex 9.1M; Refactor: Claude Code 11.2M, Codex 14.8M; Tests: Claude Code 6.9M, Codex 8.2M; Question: Claude Code 4.6M, Codex 2.2M; Docs: Claude Code 3.1M, Codex 1.4M. Illustrative data.">
-                  <div class="bar-row"><span class="bar-label">New feature</span><span class="bars"><span class="bar cc" style="width:89.0%"><b>26.7</b></span><span class="bar cx" style="width:71.0%"><b>21.3</b></span></span></div>
-                  <div class="bar-row"><span class="bar-label">Bug fix</span><span class="bars"><span class="bar cc" style="width:61.3%"><b>18.4</b></span><span class="bar cx" style="width:30.3%"><b>9.1</b></span></span></div>
-                  <div class="bar-row"><span class="bar-label">Refactor</span><span class="bars"><span class="bar cc" style="width:37.3%"><b>11.2</b></span><span class="bar cx" style="width:49.3%"><b>14.8</b></span></span></div>
-                  <div class="bar-row"><span class="bar-label">Tests</span><span class="bars"><span class="bar cc" style="width:23.0%"><b>6.9</b></span><span class="bar cx" style="width:27.3%"><b>8.2</b></span></span></div>
-                  <div class="bar-row"><span class="bar-label">Question</span><span class="bars"><span class="bar cc" style="width:15.3%"><b>4.6</b></span><span class="bar cx" style="width:7.3%"><b>2.2</b></span></span></div>
-                  <div class="bar-row"><span class="bar-label">Docs</span><span class="bars"><span class="bar cc" style="width:10.3%"><b>3.1</b></span><span class="bar cx" style="width:4.7%"><b>1.4</b></span></span></div>
+                <div class="chart" role="img" aria-label="Bar chart of tokens by task, in millions. UI &amp; animations: Claude Code 24.1M, Codex 8.7M; Deep research: Claude Code 6.2M, Codex 19.4M; Debugging: Claude Code 17.8M, Codex 12.3M; Data analysis: Claude Code 9.5M, Codex 11.0M; Infra &amp; deploys: Claude Code 7.4M, Codex 3.9M; Writing: Claude Code 3.6M, Codex 1.8M.">
+                  <div class="bar-row"><span class="bar-label">UI &amp; animations</span><span class="bars"><span class="bar cc" style="width:80.3%"><b>24.1</b></span><span class="bar cx" style="width:29.0%"><b>8.7</b></span></span></div>
+                  <div class="bar-row"><span class="bar-label">Deep research</span><span class="bars"><span class="bar cc" style="width:20.7%"><b>6.2</b></span><span class="bar cx" style="width:64.7%"><b>19.4</b></span></span></div>
+                  <div class="bar-row"><span class="bar-label">Debugging</span><span class="bars"><span class="bar cc" style="width:59.3%"><b>17.8</b></span><span class="bar cx" style="width:41.0%"><b>12.3</b></span></span></div>
+                  <div class="bar-row"><span class="bar-label">Data analysis</span><span class="bars"><span class="bar cc" style="width:31.7%"><b>9.5</b></span><span class="bar cx" style="width:36.7%"><b>11.0</b></span></span></div>
+                  <div class="bar-row"><span class="bar-label">Infra &amp; deploys</span><span class="bars"><span class="bar cc" style="width:24.7%"><b>7.4</b></span><span class="bar cx" style="width:13.0%"><b>3.9</b></span></span></div>
+                  <div class="bar-row"><span class="bar-label">Writing</span><span class="bars"><span class="bar cc" style="width:12.0%"><b>3.6</b></span><span class="bar cx" style="width:6.0%"><b>1.8</b></span></span></div>
                 </div>
-                <p class="chart-note">Illustrative data</p>
               </figure>
             </div>
           </div>
@@ -291,7 +290,6 @@ print(report.collect()[0].report)</code></pre>
                   <h4>Recurring failures</h4>
                   <p><strong>Stopping before verifying.</strong> In most failed runs the agent wrote a plausible fix and ended without running the task's tests, so mismatches surfaced only in grading.</p>
                   <p><strong>Editing the wrong layer.</strong> Several runs patched a wrapper instead of the function under test …</p>
-                  <p class="chart-note">Illustrative excerpt</p>
                 </div>
               </figure>
             </div>
