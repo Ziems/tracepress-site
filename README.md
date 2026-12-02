@@ -26,6 +26,8 @@ Then open http://localhost:8768.
     </picture></li>
     ```
     Without one, add `class="on-light"` to the `<img>` so it sits on a light chip in dark mode.
+  - A lockup whose wordmark is small beside a tall emblem (like Laude's) looks tiny at 30px:
+    add `class="tall"` to show it 48px tall.
   - The strip stays hidden until at least one logo loads, and a logo whose file is missing is
     dropped, so the page never shows a broken image.
 - **Case studies:** `case-studies/index.html` lists them, newest first; copy the

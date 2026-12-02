@@ -157,9 +157,12 @@ h3 { font-size: 1.2rem; }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 56px;
 }
 .logo-list img { height: 30px; width: auto; max-width: 180px; object-fit: contain; }
+/* For a lockup whose wordmark is small next to a tall emblem: class="tall" shows it bigger. */
+.logo-list img.tall { height: 48px; }
 /* For a logo with no dark version: class="on-light" on its <img> sits it on a light chip in dark mode. */
 @media (prefers-color-scheme: dark) {
   .logo-list img.on-light { background: var(--cream); padding: 6px 10px; border-radius: 8px; height: 42px; }
+  .logo-list img.on-light.tall { height: 60px; }
 }
 
 /* Sections */
