@@ -38,5 +38,8 @@ Then open http://localhost:8768.
   Besides page views and PostHog's automatic click capture, it sends `outbound_link_clicked`
   (with the link, its text and the page section), `install_command_copied` and
   `use_case_tab_viewed`.
+- **Laude credit:** the "BY LAUDE" mark (`logos/by-laude-logo.svg`) sits beside the brand in the
+  nav and footer, linking to laude.org. It's drawn as a CSS mask so it takes the theme's text color;
+  the nav hides it below 600px wide, where the footer still shows it.
 - **Shared header and footer:** with no build step, `index.html` and `case-studies/index.html`
   each carry their own nav and footer. Change both.
