@@ -420,8 +420,8 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
         <h2>Questions</h2>
         <div class="faq">
           <details>
-            <summary>Do you store my traces or data?</summary>
-            <p>No. TracePress is an open source Python library that runs on your machine, and there is no hosted TracePress service holding your traces. They go only to the model you configure (OpenRouter, Portkey, any DSPy model, or a local model, in which case nothing leaves your machine), and LM responses are cached on your own disk. The library does send anonymous usage events (versions, run counts, LM call and cost totals, which operators ran), never your traces, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Set <code>TRACEPRESS_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to turn that off. <a href="https://github.com/Ziems/tracepress/blob/main/docs/telemetry.md">Telemetry →</a></p>
+            <summary>Why not just point Claude Code or Codex at my traces?</summary>
+            <p>For a handful of traces, you can. But thousands of runs are far bigger than any context window, so a coding agent greps and skims a sample and gives you a confident answer you can't check. TracePress reads every step: it summarizes each one, rolls the summaries up per run and per task, and keeps every row's key, so each claim leads back to the steps behind it. The pipeline is code you can rerun on new traces, measure against labels and tune. And your coding agent can still do the writing: give it the agent skill and it builds the pipeline for you. <a href="https://noahziems.com/trace-science">Read the announcement →</a></p>
           </details>
           <details>
             <summary>What kinds of traces are supported?</summary>
@@ -430,6 +430,22 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
           <details>
             <summary>Can it be used for monitoring?</summary>
             <p>Yes. The same pipelines run on a live stream: <code>tp.watch.otlp()</code> receives traces from any OTLP exporter, and <code>lm_fold</code> keeps a running note per run as steps arrive, so it can flag an agent that is stuck or looping. <code>tracepress serve</code> keeps registered pipelines running on a server, and any client can listen for their events, for example a Slack bot that posts when an agent misbehaves. Registering a pipeline under the same name replaces it, so you can change a judge while it runs. <a data-docs="/cookbooks/live">Live pipelines →</a></p>
+          </details>
+          <details>
+            <summary>How much does TracePress cost?</summary>
+            <p>Nothing. TracePress is free and open source under the Apache-2.0 license. You only pay your model provider for the LM calls your pipelines make, and nothing at all with a local model. <a href="https://github.com/Ziems/tracepress/blob/main/LICENSE">License →</a></p>
+          </details>
+          <details>
+            <summary>What does a run cost?</summary>
+            <p>It depends on the model and how much trace you feed it. The failure-modes pipeline above made 173 LM calls over 10 trials for $0.03. <code>tp.last_run()</code> shows calls, tokens and estimated cost after every run, and every call goes through DSPy's disk cache, so reruns only pay for prompts that changed.</p>
+          </details>
+          <details>
+            <summary>Which model should I use?</summary>
+            <p>GPT-6-luna through OpenRouter is a good balance of cost, quality and speed. For steps whose answer is a yes/no, a pick from fixed options or a score, use TypeSafe's Jev: it's far cheaper and faster. You can also use Portkey, any model DSPy supports, or a model you host yourself (Ollama, vLLM or any OpenAI-compatible server). <a data-docs="/models">Models →</a></p>
+          </details>
+          <details>
+            <summary>Do you store my traces or data?</summary>
+            <p>No. TracePress is an open source Python library that runs on your machine, and there is no hosted TracePress service holding your traces. They go only to the model you configure (OpenRouter, Portkey, any DSPy model, or a local model, in which case nothing leaves your machine), and LM responses are cached on your own disk. The library does send anonymous usage events (versions, run counts, LM call and cost totals, which operators ran), never your traces, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Set <code>TRACEPRESS_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to turn that off. <a href="https://github.com/Ziems/tracepress/blob/main/docs/telemetry.md">Telemetry →</a></p>
           </details>
         </div>
       </div>
