@@ -420,35 +420,21 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
         <h2>Questions</h2>
         <div class="faq">
           <details>
-            <summary>Which traces are supported?</summary>
-            <!-- Previous answer, as a starting point:
-            <p><a href="https://github.com/harbor-framework/harbor">Harbor</a> jobs, ATIF trajectory files, Claude Code and Codex sessions, and OpenTelemetry, from files or live. OTel spans that follow the GenAI conventions, OpenInference or OpenLLMetry become agent steps. DSPy traces are planned, and the <code>tracepress-add-adapter</code> skill helps you add a new format.</p>
-            -->
-            <p class="placeholder">Answer coming soon.</p>
-          </details>
-          <details>
-            <summary>Which model should I use?</summary>
-            <!-- Previous answer, as a starting point:
-            <p>GPT-6-luna through OpenRouter is a good balance between cost, performance and speed. For stages whose answer is a yes/no, a pick from fixed options or a score, use TypeSafe's Jev: it's far cheaper and faster. You can also use Portkey, any model DSPy supports, or a model you host locally (Ollama, vLLM or any OpenAI-compatible server). <a data-docs="/models">Models →</a></p>
-            -->
-            <p class="placeholder">Answer coming soon.</p>
-          </details>
-          <details>
-            <summary>What does a run cost?</summary>
-            <!-- Previous answer, as a starting point:
-            <p>It depends on the model and how much trace you feed it. The failure-modes pipeline above made 173 LM calls over 10 trials for $0.03. <code>tp.last_run()</code> shows calls, tokens and estimated cost after every run, and every call goes through DSPy's disk cache, so reruns only pay for prompts that changed. Local models cost nothing per call.</p>
-            -->
-            <p class="placeholder">Answer coming soon.</p>
-          </details>
-          <details>
-            <summary>Does it collect telemetry? How do I turn it off?</summary>
+            <summary>Do you store my traces or data?</summary>
             <!-- Previous answer, as a starting point:
             <p>TracePress sends anonymous usage events (versions, run counts, LM call and cost totals, which operators ran) to PostHog, and prints a one-time notice the first time it does. It never sends your data, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Any one of <code>TRACEPRESS_TELEMETRY=0</code>, <code>DO_NOT_TRACK=1</code> or <code>tp.configure(telemetry=False)</code> turns it off, and it's off in CI and under pytest. Set <code>TRACEPRESS_TELEMETRY=debug</code> to see exactly what would be sent. <a href="https://github.com/Ziems/tracepress/blob/main/docs/telemetry.md">Telemetry →</a></p>
             -->
             <p class="placeholder">Answer coming soon.</p>
           </details>
           <details>
-            <summary>Does it work on live agents?</summary>
+            <summary>What kinds of traces are supported?</summary>
+            <!-- Previous answer, as a starting point:
+            <p><a href="https://github.com/harbor-framework/harbor">Harbor</a> jobs, ATIF trajectory files, Claude Code and Codex sessions, and OpenTelemetry, from files or live. OTel spans that follow the GenAI conventions, OpenInference or OpenLLMetry become agent steps. DSPy traces are planned, and the <code>tracepress-add-adapter</code> skill helps you add a new format.</p>
+            -->
+            <p class="placeholder">Answer coming soon.</p>
+          </details>
+          <details>
+            <summary>Can it be used for monitoring?</summary>
             <!-- Previous answer, as a starting point:
             <p>Yes. The same pipeline runs on a finished batch or a live stream. <code>lm_fold</code> keeps a running note per trial as steps arrive, <code>tp.watch.otlp()</code> takes traces from any OTLP exporter, and <code>tracepress serve</code> keeps registered pipelines running on a server that any client can stream into or listen to. <a data-docs="/cookbooks/live">Live pipelines →</a></p>
             -->
@@ -466,6 +452,28 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
         <div class="cta-row">
           <a class="btn btn-primary" data-docs="/quickstart">Get started</a>
           <a class="btn btn-ghost" href="https://github.com/Ziems/tracepress">GitHub</a>
+        </div>
+        <div class="installs">
+          <div class="install">
+            <span class="install-tag">Python</span>
+            <code><span class="prompt" aria-hidden="true">$</span> <span class="install-cmd">uv add tracepress</span></code>
+            <button class="copy" type="button" data-copy="uv add tracepress" aria-label="Copy install command">
+              <svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7A1.5 1.5 0 0 1 13.5 10h-7A1.5 1.5 0 0 1 5 8.5zm1.5 0v7h7v-7zM1 6.5A1.5 1.5 0 0 1 2.5 5H4v1.5H2.5v7h7V12H11v1.5A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5z"/></svg>
+              <svg class="i-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 1 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+            <span class="visually-hidden" role="status" aria-live="polite"></span>
+          </div>
+          <div class="install">
+            <span class="install-tag">Agent skill</span>
+            <code><span class="prompt" aria-hidden="true">$</span> <span class="install-cmd">npx skills add Ziems/tracepress</span></code>
+            <button class="copy" type="button" data-copy="npx skills add Ziems/tracepress" aria-label="Copy agent skill install command">
+              <svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7A1.5 1.5 0 0 1 13.5 10h-7A1.5 1.5 0 0 1 5 8.5zm1.5 0v7h7v-7zM1 6.5A1.5 1.5 0 0 1 2.5 5H4v1.5H2.5v7h7V12H11v1.5A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5z"/></svg>
+              <svg class="i-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 1 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+            <span class="visually-hidden" role="status" aria-live="polite"></span>
+          </div>
         </div>
       </div>
     </section>

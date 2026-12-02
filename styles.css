@@ -363,6 +363,8 @@ table.mini { width: 100%; border-collapse: collapse; background: var(--surface);
 .closing .btn-primary:hover { background: var(--amber); color: var(--ink); }
 .closing .btn-ghost { background: transparent; color: var(--cream); border-color: #4A443B; }
 .closing .btn-ghost:hover { border-color: var(--cream); color: var(--cream); }
+.closing .installs { margin-top: 12px; }
+.closing .install { border: 1px solid #4A443B; box-shadow: none; }
 
 /* Footer */
 .footer { padding: 40px 0 48px; border-top: 1px solid var(--line); }
