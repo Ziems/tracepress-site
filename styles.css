@@ -323,9 +323,6 @@ table.mini { width: 100%; border-collapse: collapse; background: var(--surface);
 .formats-foot { margin: 18px 0 0; color: var(--muted); font-size: .92rem; }
 .formats-foot + .formats-foot { margin-top: 6px; }
 
-/* FAQ answers not written yet */
-.faq details p.placeholder { font-style: italic; }
-
 /* Cards (case studies, blog) */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 .card, .post {

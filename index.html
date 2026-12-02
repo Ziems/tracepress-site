@@ -421,24 +421,15 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
         <div class="faq">
           <details>
             <summary>Do you store my traces or data?</summary>
-            <!-- Previous answer, as a starting point:
-            <p>TracePress sends anonymous usage events (versions, run counts, LM call and cost totals, which operators ran) to PostHog, and prints a one-time notice the first time it does. It never sends your data, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Any one of <code>TRACEPRESS_TELEMETRY=0</code>, <code>DO_NOT_TRACK=1</code> or <code>tp.configure(telemetry=False)</code> turns it off, and it's off in CI and under pytest. Set <code>TRACEPRESS_TELEMETRY=debug</code> to see exactly what would be sent. <a href="https://github.com/Ziems/tracepress/blob/main/docs/telemetry.md">Telemetry →</a></p>
-            -->
-            <p class="placeholder">Answer coming soon.</p>
+            <p>No. TracePress is a Python library that runs on your machine, and there is no hosted TracePress service holding your traces. They go only to the model you configure (OpenRouter, Portkey, any DSPy model, or a local model, in which case nothing leaves your machine), and LM responses are cached on your own disk. The library does send anonymous usage events (versions, run counts, LM call and cost totals, which operators ran), never your traces, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Set <code>TRACEPRESS_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to turn that off. <a href="https://github.com/Ziems/tracepress/blob/main/docs/telemetry.md">Telemetry →</a></p>
           </details>
           <details>
             <summary>What kinds of traces are supported?</summary>
-            <!-- Previous answer, as a starting point:
-            <p><a href="https://github.com/harbor-framework/harbor">Harbor</a> jobs, ATIF trajectory files, Claude Code and Codex sessions, and OpenTelemetry, from files or live. OTel spans that follow the GenAI conventions, OpenInference or OpenLLMetry become agent steps. DSPy traces are planned, and the <code>tracepress-add-adapter</code> skill helps you add a new format.</p>
-            -->
-            <p class="placeholder">Answer coming soon.</p>
+            <p><a href="https://github.com/harbor-framework/harbor">Harbor</a> jobs, ATIF trajectory files, your local Claude Code and Codex sessions, and OpenTelemetry, from files or live. That covers anything exporting spans in the GenAI conventions, OpenInference or OpenLLMetry, such as the OpenAI Agents SDK, LangChain, LlamaIndex, Pydantic AI and the Vercel AI SDK. Anything else you can load into a pandas DataFrame works too. DSPy traces and ChatGPT exports are planned, and the <code>tracepress-add-adapter</code> skill walks a coding agent through adding a new format. <a data-docs="/cookbooks/sources">Load traces →</a></p>
           </details>
           <details>
             <summary>Can it be used for monitoring?</summary>
-            <!-- Previous answer, as a starting point:
-            <p>Yes. The same pipeline runs on a finished batch or a live stream. <code>lm_fold</code> keeps a running note per trial as steps arrive, <code>tp.watch.otlp()</code> takes traces from any OTLP exporter, and <code>tracepress serve</code> keeps registered pipelines running on a server that any client can stream into or listen to. <a data-docs="/cookbooks/live">Live pipelines →</a></p>
-            -->
-            <p class="placeholder">Answer coming soon.</p>
+            <p>Yes. The same pipelines run on a live stream: <code>tp.watch.otlp()</code> receives traces from any OTLP exporter, and <code>lm_fold</code> keeps a running note per run as steps arrive, so it can flag an agent that is stuck or looping. <code>tracepress serve</code> keeps registered pipelines running on a server, and any client can listen for their events, for example a Slack bot that posts when an agent misbehaves. Registering a pipeline under the same name replaces it, so you can change a judge while it runs. <a data-docs="/cookbooks/live">Live pipelines →</a></p>
           </details>
         </div>
       </div>
