@@ -6,11 +6,14 @@ document.querySelectorAll("[data-docs]").forEach((a) => {
   a.href = DOCS_BASE.replace(/\/$/, "") + (path === "/" ? "" : path);
 });
 
-// Logo strip: drop logos whose file is missing, show the strip once one loads.
+// Logo strip: drop logos whose file is missing, and show the strip only once
+// MIN_LOGOS of them have loaded (one or two logos look thin).
+const MIN_LOGOS = 4;
 document.querySelectorAll("[data-logos]").forEach((strip) => {
+  let loaded = 0;
   strip.querySelectorAll("img").forEach((img) => {
     const item = img.closest("li");
-    const shown = () => { strip.hidden = false; };
+    const shown = () => { if (++loaded >= MIN_LOGOS) strip.hidden = false; };
     const missing = () => {
       item.remove();
       if (!strip.querySelector("img")) strip.remove();
