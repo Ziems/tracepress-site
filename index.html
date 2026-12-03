@@ -74,13 +74,13 @@
             </button>
             <span class="visually-hidden" role="status" aria-live="polite"></span>
           </div>
-          <div class="install">
-            <span class="install-tag">Agent skill</span>
-            <code><span class="prompt" aria-hidden="true">$</span> <span class="install-cmd">npx skills add Ziems/tracepress</span></code>
-            <button class="copy" type="button" data-copy="npx skills add Ziems/tracepress" aria-label="Copy agent skill install command">
+          <div class="install install-agent">
+            <span class="install-tag">Agent setup</span>
+            <code class="agent-hint">Paste into your coding agent</code>
+            <button class="copy" type="button" data-copy-from="#agent-prompt" data-copy-name="agent setup prompt" aria-label="Copy the agent setup prompt" title="Paste this prompt into your coding agent to install TracePress and run a first analysis on your traces.">
               <svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7A1.5 1.5 0 0 1 13.5 10h-7A1.5 1.5 0 0 1 5 8.5zm1.5 0v7h7v-7zM1 6.5A1.5 1.5 0 0 1 2.5 5H4v1.5H2.5v7h7V12H11v1.5A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5z"/></svg>
               <svg class="i-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 1 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
-              <span class="copy-label">Copy</span>
+              <span class="copy-label">Copy prompt</span>
             </button>
             <span class="visually-hidden" role="status" aria-live="polite"></span>
           </div>
@@ -463,19 +463,27 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
             </button>
             <span class="visually-hidden" role="status" aria-live="polite"></span>
           </div>
-          <div class="install">
-            <span class="install-tag">Agent skill</span>
-            <code><span class="prompt" aria-hidden="true">$</span> <span class="install-cmd">npx skills add Ziems/tracepress</span></code>
-            <button class="copy" type="button" data-copy="npx skills add Ziems/tracepress" aria-label="Copy agent skill install command">
+          <div class="install install-agent">
+            <span class="install-tag">Agent setup</span>
+            <code class="agent-hint">Paste into your coding agent</code>
+            <button class="copy" type="button" data-copy-from="#agent-prompt" data-copy-name="agent setup prompt" aria-label="Copy the agent setup prompt" title="Paste this prompt into your coding agent to install TracePress and run a first analysis on your traces.">
               <svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7A1.5 1.5 0 0 1 13.5 10h-7A1.5 1.5 0 0 1 5 8.5zm1.5 0v7h7v-7zM1 6.5A1.5 1.5 0 0 1 2.5 5H4v1.5H2.5v7h7V12H11v1.5A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5z"/></svg>
               <svg class="i-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 1 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
-              <span class="copy-label">Copy</span>
+              <span class="copy-label">Copy prompt</span>
             </button>
             <span class="visually-hidden" role="status" aria-live="polite"></span>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- The agent setup prompt. Keep it in sync with the README and docs (quickstart, coding-agents). -->
+    <template id="agent-prompt">Analyze my agent traces with TracePress (https://tracepress.ai) and show me what it finds:
+
+1. Install TracePress: `uv add tracepress` in a uv project, otherwise `pip install tracepress`.
+2. Pick a model. If OPENROUTER_API_KEY, OPENAI_API_KEY or ANTHROPIC_API_KEY is set (in the environment or `.env`), use that provider with `tp.configure(lm=...)`. Otherwise ask me which provider to use. Don't print secrets.
+3. Find traces to analyze: a Harbor job directory in this project, or else my Claude Code sessions (`tp.read.claude_code()`) or Codex sessions (`tp.read.codex()`). Tell me what you found, and ask before sending any of it to the model.
+4. Using the tracepress-analyze-traces skill (https://raw.githubusercontent.com/Ziems/tracepress/main/skills/tracepress-analyze-traces/SKILL.md), take about 20 sessions or trials, label what each one was about and whether it went well, then summarize the patterns. Show me the result table and what the run cost (`tp.last_run()`).</template>
   </main>
 
   <footer class="footer">

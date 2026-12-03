@@ -159,6 +159,7 @@ h3 { font-size: 1.2rem; }
   .install-tag { flex-basis: 100%; min-width: 0; font-size: .68rem; }
   .installs .install code { font-size: .84rem; }
 }
+.install code.agent-hint { font-family: inherit; font-size: .92rem; color: #CFC6B6; }
 .install .prompt { color: var(--amber); user-select: none; }
 .copy {
   display: inline-flex; align-items: center; gap: 6px;

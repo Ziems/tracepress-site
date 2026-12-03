@@ -27,12 +27,14 @@ document.querySelectorAll("[data-logos]").forEach((strip) => {
 });
 
 // Copy buttons
-document.querySelectorAll("[data-copy]").forEach((btn) => {
+document.querySelectorAll("[data-copy], [data-copy-from]").forEach((btn) => {
   const label = btn.querySelector(".copy-label");
+  const idle = label?.textContent;
   const status = btn.parentElement.querySelector("[role=status]");
   let timer;
   btn.addEventListener("click", async () => {
-    const text = btn.dataset.copy;
+    // data-copy holds the text, or data-copy-from points at a <template> holding it.
+    const text = btn.dataset.copy ?? document.querySelector(btn.dataset.copyFrom).content.textContent.trim();
     let ok = false;
     try {
       await navigator.clipboard.writeText(text);
@@ -49,13 +51,13 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
       ta.remove();
     }
     btn.classList.toggle("copied", ok);
-    window.tpTrack?.("install_command_copied", { command: text, ok });
+    window.tpTrack?.("install_command_copied", { command: btn.dataset.copyName || text, ok });
     if (label) label.textContent = ok ? "Copied" : "Press ⌘C";
     if (status) status.textContent = ok ? "Copied to clipboard" : "";
     clearTimeout(timer);
     timer = setTimeout(() => {
       btn.classList.remove("copied");
-      if (label) label.textContent = "Copy";
+      if (label) label.textContent = idle;
       if (status) status.textContent = "";
     }, 1800);
   });
