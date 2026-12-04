@@ -3,7 +3,8 @@
 // across the landing page and the docs.
 // Only runs on tracepress.ai, so local previews don't send anything.
 const POSTHOG_KEY = "phc_BUjKjPdSTDzmDqtvi3Ztk2uTDGJSoWgXPVF2dXpXH4in"; // public project key
-const POSTHOG_HOST = "https://us.i.posthog.com";
+// Our PostHog managed reverse proxy, so blockers that drop posthog.com requests don't drop events.
+const POSTHOG_HOST = "https://t.tracepress.ai";
 const LIVE = /(^|\.)tracepress\.ai$/.test(location.hostname);
 
 // Send a custom event. A no-op off the live site. Used by site.js too.
@@ -17,6 +18,8 @@ if (LIVE) {
 
   window.posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
+    ui_host: "https://us.posthog.com", // links from the toolbar and replays still open PostHog itself
+    defaults: "2026-08-30",
     persistence: "localStorage+cookie",
     cross_subdomain_cookie: true, // cookie on .tracepress.ai, so the docs see the same visitor
     person_profiles: "identified_only",
