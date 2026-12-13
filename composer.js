@@ -209,7 +209,7 @@ const SINKS = [
     id: "custom",
     label: "Custom sink",
     code: "tp.Sink",
-    sub: "NeonDB, S3, webhooks, anything",
+    sub: "NeonDB, DuckDB, webhooks, anything",
     snippet: (src, mode) => [
       `# 3. Write results to your own sink`,
       `${mode.varName}.to(WebhookSink("https://hooks.slack.com/services/..."))`,
@@ -293,7 +293,7 @@ function renderOutput(src, mode, sink) {
               : "Failure mode: <code>skipped_tests</code> — edited helper without verifying."
             }</p>
           </div>
-          <p class="out-foot">Implement <code>tp.Sink</code> in ~10 lines to write to Slack, NeonDB, or S3.</p>
+          <p class="out-foot">Implement <code>tp.Sink</code> in ~10 lines to write to Slack, NeonDB, DuckDB, or S3.</p>
         </div>`,
     };
   }
