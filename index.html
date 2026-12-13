@@ -112,7 +112,7 @@
 <pre><code class="py">src = tp.read.harbor("jobs/my-job")
 
 notes = src.steps.lm_map(
-    "step -> what_happened, is_mistake: bool",
+    "source, message, reasoning, tool_calls, observation -> what_happened, is_mistake: bool",
     instructions="Summarize this step ...",
 )
 
@@ -160,7 +160,7 @@ per_task = (
         </div>
         <div class="tabs">
           <div class="tablist" role="tablist" aria-label="Use cases">
-            <button role="tab" id="tab-fail" aria-controls="panel-fail" aria-selected="true">Why did runs fail?</button>
+            <button role="tab" id="tab-fail" aria-controls="panel-fail" aria-selected="true">Export to Grafana</button>
             <button role="tab" id="tab-live" aria-controls="panel-live" aria-selected="false" tabindex="-1">What is it doing right now?</button>
             <button role="tab" id="tab-cc" aria-controls="panel-cc" aria-selected="false" tabindex="-1">Your own coding agents</button>
             <button role="tab" id="tab-report" aria-controls="panel-report" aria-selected="false" tabindex="-1">Write a report</button>
@@ -168,28 +168,26 @@ per_task = (
 
           <div class="tabpanel" role="tabpanel" id="panel-fail" aria-labelledby="tab-fail" tabindex="0">
             <div class="tab-copy">
-              <h3>Analyze Harbor jobs with built-in failure taxonomies</h3>
-              <p>The failure taxonomies from the Terminal-Bench 2.0 paper ship as pipelines. One labels each failed run against 9 failure modes; the other classifies every failed command. Each label comes with the judge's rationale, citing step numbers.</p>
-              <a class="more" data-docs="/pipelines">Built-in pipelines →</a>
+              <h3>Send verdicts straight to Grafana, Datadog or Langfuse</h3>
+              <p>Any table you can <code>collect()</code> you can stream to a sink. <code>tp.sinks.otlp()</code> exports each result as an OpenTelemetry evaluation span and log record, linked straight into the agent's own trace.</p>
+              <a class="more" data-docs="/guides/sinks">Sinks →</a>
             </div>
             <div class="tab-code">
-<pre class="panel"><code class="py">from tracepress.pipelines import harbor
+<pre class="panel"><code class="py">src = tp.read.otel("traces.jsonl")
 
-src = tp.read.harbor("jobs/my-job")
+verdicts = src.steps.group_by("trace").lm_reduce(
+    "source, message, tool_calls, observation -> verdict, why, score: float",
+    instructions="Did this agent run succeed? Score 0 to 1 and explain why.",
+)
 
-# Built-in pipelines: the prompts and labels come with them.
-modes, commands = tp.collect(
-    harbor.trajectory_taxonomy(src),
-    harbor.step_taxonomy(src, failed_only=True),
+verdicts.to(
+    tp.sinks.otlp(
+        "http://localhost:4318",
+        score="score",
+        label="verdict",
+        explanation="why",
+    )
 )</code></pre>
-              <table class="mini">
-                <thead><tr><th scope="col">Failure class</th><th scope="col">Share of failed runs</th></tr></thead>
-                <tbody>
-                  <tr><td>Execution</td><td>44%</td></tr>
-                  <tr><td>Verification</td><td>44%</td></tr>
-                  <tr><td>Coherence</td><td>22%</td></tr>
-                </tbody>
-              </table>
             </div>
           </div>
 
@@ -197,7 +195,7 @@ modes, commands = tp.collect(
             <div class="tab-copy">
               <h3>A running note per run with <code>lm_fold</code></h3>
               <p><code>lm_fold</code> keeps a note per run and updates it as each step arrives, so you can see what an agent is doing and whether it's stuck. <code>tracepress serve</code> keeps pipelines running on a server for any client to listen to.</p>
-              <a class="more" data-docs="/cookbooks/live">Live pipelines →</a>
+              <a class="more" data-docs="/guides/live">Live pipelines →</a>
             </div>
             <div class="tab-code">
 <pre class="panel"><code class="py">live = tp.watch.otlp(port=4318)  # then set OTEL_EXPORTER_OTLP_ENDPOINT
@@ -225,7 +223,7 @@ async for event in monitor.events():
             <div class="tab-copy">
               <h3>Run analysis pipelines on your own coding agent traces</h3>
               <p>Claude Code and Codex keep every session on disk, with its prompt, model and token counts. Have TracePress label each session by the kind of work it was, then hand the table to pandas: where do your tokens go, and which agent do you reach for on which kind of task?</p>
-              <a class="more" data-docs="/cookbooks/sources">Load traces →</a>
+              <a class="more" data-docs="/guides/sources">Load trace sources →</a>
             </div>
             <div class="tab-code">
 <pre class="panel"><code class="py">import pandas as pd
@@ -375,16 +373,6 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
             <p class="format-desc">Anything else you can load into a DataFrame.</p>
             <code>tp.from_pandas(df, levels)</code>
           </li>
-          <li class="format planned">
-            <p class="format-name">DSPy <span class="badge">Planned</span></p>
-            <p class="format-desc">Runs, nested module calls and LM calls.</p>
-            <code>tp.read.dspy()</code>
-          </li>
-          <li class="format planned">
-            <p class="format-name">ChatGPT export <span class="badge">Planned</span></p>
-            <p class="format-desc">Conversations, with their branches.</p>
-            <code>tp.read.chatgpt()</code>
-          </li>
         </ul>
         <div class="via">
           <p class="via-label">Through OpenTelemetry</p>
@@ -393,8 +381,9 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
           </ul>
           <p class="via-note">and anything else that follows the GenAI conventions, OpenInference or OpenLLMetry.</p>
         </div>
-        <p class="formats-foot">Need another format? The <code>tracepress-add-adapter</code> skill walks a coding agent through adding one. <a class="more" data-docs="/cookbooks/sources">Load traces →</a></p>
-        <p class="formats-foot">Runs on any model DSPy supports, OpenRouter, Portkey or Jev. <a class="more" data-docs="/models">Models →</a></p>
+        <p class="formats-foot">Need another format? The <code>tracepress-add-source</code> skill walks a coding agent through adding one. <a class="more" data-docs="/guides/sources">Load trace sources →</a></p>
+        <p class="formats-foot">Export results to Grafana, Datadog, Langfuse or your own sink. <a class="more" data-docs="/guides/sinks">Sinks →</a></p>
+        <p class="formats-foot">Runs on any model DSPy supports, OpenRouter, Portkey or Jev. <a class="more" data-docs="/guides/models">Models →</a></p>
       </div>
     </section>
 
@@ -426,7 +415,7 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
           </details>
           <details>
             <summary>What kinds of traces are supported?</summary>
-            <p><a href="https://github.com/harbor-framework/harbor">Harbor</a> jobs, ATIF trajectory files, your local Claude Code and Codex sessions, and OpenTelemetry, from files or live. That covers anything exporting spans in the GenAI conventions, OpenInference or OpenLLMetry, such as the OpenAI Agents SDK, LangChain, LlamaIndex, Pydantic AI and the Vercel AI SDK. Anything else you can load into a pandas DataFrame works too. DSPy traces and ChatGPT exports are planned, and the <code>tracepress-add-adapter</code> skill walks a coding agent through adding a new format. <a data-docs="/cookbooks/sources">Load traces →</a></p>
+            <p><a href="https://github.com/harbor-framework/harbor">Harbor</a> jobs, ATIF trajectory files, your local Claude Code and Codex sessions, and OpenTelemetry, from files or live. That covers anything exporting spans in the GenAI conventions, OpenInference or OpenLLMetry, such as the OpenAI Agents SDK, LangChain, LlamaIndex, Pydantic AI and the Vercel AI SDK. Anything else you can load into a pandas DataFrame works too, and the <code>tracepress-add-source</code> skill walks a coding agent through adding a new format. <a data-docs="/guides/sources">Load trace sources →</a></p>
           </details>
           <details>
             <summary>How much does TracePress cost?</summary>
@@ -434,11 +423,11 @@ print(tuned.instructions)     # the prompt GEPA wrote</code></pre>
           </details>
           <details>
             <summary>Which model should I use?</summary>
-            <p>GPT-6-luna through OpenRouter is a good balance of cost, quality and speed. For steps whose answer is a yes/no, a pick from fixed options or a score, use TypeSafe's Jev: it's far cheaper and faster. You can also use Portkey, any model DSPy supports, or a model you host yourself (Ollama, vLLM or any OpenAI-compatible server). <a data-docs="/models">Models →</a></p>
+            <p>GPT-6-luna through OpenRouter is a good balance of cost, quality and speed. For steps whose answer is a yes/no, a pick from fixed options or a score, use TypeSafe's Jev: it's far cheaper and faster. You can also use Portkey, any model DSPy supports, or a model you host yourself (Ollama, vLLM or any OpenAI-compatible server). <a data-docs="/guides/models">Models →</a></p>
           </details>
           <details>
             <summary>Do you store my traces or data?</summary>
-            <p>No. TracePress is an open source Python library that runs on your machine, and there is no hosted TracePress service holding your traces. They go only to the model you configure (OpenRouter, Portkey, any DSPy model, or a local model, in which case nothing leaves your machine), and LM responses are cached on your own disk. The library does send anonymous usage events (versions, run counts, LM call and cost totals, which operators ran), never your traces, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Set <code>TRACEPRESS_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to turn that off. <a href="https://github.com/Ziems/tracepress/blob/main/docs/telemetry.md">Telemetry →</a></p>
+            <p>No. TracePress is an open source Python library that runs on your machine, and there is no hosted TracePress service holding your traces. They go only to the model you configure (OpenRouter, Portkey, any DSPy model, or a local model, in which case nothing leaves your machine), and LM responses are cached on your own disk. The library does send anonymous usage events (versions, run counts, LM call and cost totals, which operators ran), never your traces, prompts, signatures, column or task names, file paths, hostnames, API keys or error messages. Set <code>TRACEPRESS_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to turn that off. <a data-docs="/telemetry">Telemetry →</a></p>
           </details>
         </div>
       </div>

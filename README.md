@@ -45,7 +45,7 @@ Then open http://localhost:8768.
   nav and footer, linking to laude.org. It's drawn as a CSS mask so it takes the theme's text color;
   the nav hides it below 600px wide, where the footer still shows it.
 - **Trace formats:** the `#formats` section lists each source as a tile. Add a `<li class="format">`
-  for a new adapter; a planned one gets `class="format planned"` and a "Planned" badge.
+  for a new source; a planned one gets `class="format planned"` and a "Planned" badge.
 - **Made-up data:** the coding-agents chart and the report excerpt in the use-case tabs use
   invented numbers and text, with no label on the page. Swap in real results when you have them.
 - **Shared header and footer:** with no build step, `index.html` and `case-studies/index.html`
