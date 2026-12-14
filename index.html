@@ -351,8 +351,23 @@ print(report.collect()[0].report)</code></pre>
         </div>
         <ul class="formats">
           <li class="format">
+            <p class="format-name">Grafana</p>
+            <p class="format-desc">Grafana Cloud or local Alloy — evaluation spans and logs linked to your traces.</p>
+            <code>tp.sinks.grafana(endpoint, api_key=...)</code>
+          </li>
+          <li class="format">
+            <p class="format-name">Datadog</p>
+            <p class="format-desc">Direct agentless OTLP intake or a local Datadog Agent across any DD site.</p>
+            <code>tp.sinks.datadog(api_key=..., site=...)</code>
+          </li>
+          <li class="format">
+            <p class="format-name">Langfuse</p>
+            <p class="format-desc">Send evaluation spans straight to Langfuse Cloud or self-hosted Langfuse.</p>
+            <code>tp.sinks.langfuse(public_key=..., secret_key=...)</code>
+          </li>
+          <li class="format">
             <p class="format-name">OpenTelemetry</p>
-            <p class="format-desc">Export evaluation spans and logs linked directly to the agent's own trace.</p>
+            <p class="format-desc">Export over OTLP/HTTP to Honeycomb, Arize Phoenix, Jaeger, or any collector.</p>
             <code>tp.sinks.otlp(endpoint)</code>
           </li>
           <li class="format">
@@ -361,14 +376,9 @@ print(report.collect()[0].report)</code></pre>
             <code>.collect() · .to_pandas()</code>
           </li>
           <li class="format">
-            <p class="format-name">Live listeners <span class="badge">Live</span></p>
-            <p class="format-desc">Stream updates as they arrive for Slack alerts, PagerDuty, or agent kill switches.</p>
-            <code>.events() · tp.connect()</code>
-          </li>
-          <li class="format">
-            <p class="format-name">Custom sinks</p>
-            <p class="format-desc">Subclass <code>tp.Sink</code> to write to NeonDB, DuckDB, S3, webhooks, or anything else.</p>
-            <code>class MySink(tp.Sink)</code>
+            <p class="format-name">Live listeners &amp; custom sinks <span class="badge">Live</span></p>
+            <p class="format-desc">Stream alerts with <code>.events()</code> or subclass <code>tp.Sink</code> for NeonDB, DuckDB, S3, or Slack.</p>
+            <code>.events() · class MySink(tp.Sink)</code>
           </li>
         </ul>
         <div class="via">

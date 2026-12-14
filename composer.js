@@ -165,17 +165,39 @@ const MODES = [
 
 const SINKS = [
   {
-    id: "otlp",
-    label: "Grafana / Datadog",
-    code: "tp.sinks.otlp()",
-    sub: "Dashboards, metrics & eval spans",
+    id: "grafana",
+    label: "Grafana",
+    code: "tp.sinks.grafana()",
+    sub: "Grafana Cloud or local Alloy",
     snippet: (src, mode) => {
       const f = mode.otlpFields;
       return [
-        `# 3. Export results to Grafana, Datadog, or Langfuse`,
+        `# 3. Export results to Grafana`,
         `${mode.varName}.to(`,
-        `    tp.sinks.otlp(`,
-        `        "http://localhost:4318",`,
+        `    tp.sinks.grafana(`,
+        `        "https://otlp-gateway-prod-us-central-0.grafana.net/otlp",`,
+        `        instance_id="123456",`,
+        `        api_key="glc_...",`,
+        `        label="${f.label}",`,
+        `        explanation="${f.explanation}",`,
+        `    )`,
+        `)`,
+      ].join("\n");
+    },
+  },
+  {
+    id: "datadog",
+    label: "Datadog",
+    code: "tp.sinks.datadog()",
+    sub: "APM traces, logs & dashboards",
+    snippet: (src, mode) => {
+      const f = mode.otlpFields;
+      return [
+        `# 3. Export results to Datadog`,
+        `${mode.varName}.to(`,
+        `    tp.sinks.datadog(`,
+        `        api_key="dd_...",`,
+        `        site="datadoghq.com",`,
         `        label="${f.label}",`,
         `        explanation="${f.explanation}",`,
         `    )`,
@@ -219,7 +241,8 @@ const SINKS = [
 
 // Render a realistic preview of what this combination produces
 function renderOutput(src, mode, sink) {
-  if (sink.id === "otlp") {
+  if (sink.id === "grafana" || sink.id === "datadog") {
+    const target = sink.id === "datadog" ? "Datadog" : "Grafana";
     const labelVal =
       mode.id === "per_trace" ? "skipped_tests"
       : mode.id === "all_traces" ? "unverified_edits"
@@ -234,16 +257,16 @@ function renderOutput(src, mode, sink) {
         ? "Repeated the same failing migration command 4 times in a row."
       : "Ignored ImportError from step 6 and re-ran the unchanged script.";
     return {
-      bar: "grafana · otlp evaluation",
+      bar: `${target.toLowerCase()} · otlp evaluation`,
       html: `
         <div class="out-preview">
-          <p class="out-task"><strong>gen_ai.evaluation.result</strong> <span class="pill">OTLP → Grafana</span></p>
+          <p class="out-task"><strong>gen_ai.evaluation.result</strong> <span class="pill">OTLP → ${target}</span></p>
           <dl class="out-kv">
             <div><dt>${src.level}</dt><dd><code>${src.sampleId}</code></dd></div>
             <div><dt>label</dt><dd><span class="out-badge warn">${labelVal}</span></dd></div>
             <div><dt>explanation</dt><dd>${explVal}</dd></div>
           </dl>
-          <p class="out-foot">Attached directly to the agent's own trace in Grafana Tempo, Datadog, or Langfuse.</p>
+          <p class="out-foot">Attached directly to the agent's own trace in ${target} — or omit credentials to read env vars.</p>
         </div>`,
     };
   }
@@ -389,7 +412,7 @@ function highlightPy(src) {
 }
 
 function mountComposer(root) {
-  const state = { source: "harbor", mode: "per_trace", sink: "otlp" };
+  const state = { source: "harbor", mode: "per_trace", sink: "grafana" };
   let lastChanged = null;
 
   const colHtml = (stepNum, title, hint, group, items) => `
